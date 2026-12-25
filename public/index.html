@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aankhon Dekha Haal: push-ups with live commentary</title>
+<meta name="description" content="Do push-ups at home. Two live commentators lose their minds over every single one, in six Indian languages.">
+<meta property="og:title" content="Aankhon Dekha Haal"><meta property="og:description" content="Do push-ups. Two live commentators lose their minds over every single one."><meta property="og:image" content="https://aankhon.djyo.tech/og.png"><meta property="og:url" content="https://aankhon.djyo.tech/"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#58B7E8"><link rel="canonical" href="https://aankhon.djyo.tech/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%23FFC83D' d='M0 0h8v8H0z'/%3E%3Cpath fill='%231A1423' d='M1 2h1v4H1zM6 2h1v4H6zM2 3h1v2H2zM5 3h1v2H5zM3 3h2v1H3z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Khand:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="hero">
+    <canvas id="scene" aria-hidden="true"></canvas><h1 class="sr" lang="hi">आँखों देखा हाल</h1>
+    <p id="bubble" aria-live="polite" hidden></p>
+    <div class="board">
+      <div class="score"><b id="count">0</b><span>push-ups</span></div>
+      <div class="pitch"><p>Do push-ups. Two live commentators lose their minds over every single one.</p>
+        <div class="row"><a class="btn go" href="/play/">Do it for real</a><button id="push" class="btn sun" type="button">Hold to go down</button></div></div>
+    </div>
+  </section>
+
+  <section class="clip"><div class="wrap two">
+    <video controls playsinline preload="none" poster="poster.jpg" width="1280" height="890"><source src="set.mp4" type="video/mp4"></video>
+    <div><h2>You get this at the end</h2><p>A clip of your set with the commentary mixed in, ready to send. You show up in chunky pixels, so nobody sees your face at push-up number nine.</p><p>The camera does the counting, on your own phone or laptop. Half push-ups are refused, loudly.</p><a class="btn" href="/play/">Watch the demo set live</a></div>
+  </div></section>
+
+  <section class="talk"><div class="wrap">
+    <h2>Tell them your excuse</h2>
+    <p class="big">Before you start, they interview you. Answer in any Indian language, and it comes back to haunt you mid push-up.</p>
+    <blockquote id="excuse"></blockquote>
+    <div id="langs" role="group" aria-label="Hear the verdict in a language"></div>
+    <div id="answer"><p id="said">Pick a language to hear the verdict on six push-ups and four plates of biryani.</p></div>
+  </div></section>
+
+  <section class="sarvam"><div class="wrap">
+    <h2>Four Sarvam models, one set of push-ups</h2>
+    <dl>
+      <div><dt>Saaras v4</dt><dd>Hears your answer and works out which language it was.</dd></div>
+      <div><dt>Prism</dt><dd>Decides if that was an excuse or an injury. Injured people are told to rest.</dd></div>
+      <div><dt>Sarvam 105B</dt><dd>Writes new lines about you, then a verdict that has to match what the camera counted.</dd></div>
+      <div><dt>Bulbul v4</dt><dd>Shouts all of it, in twelve voices across six languages.</dd></div>
+    </dl>
+  </div></section>
+
+  <section class="end"><canvas id="floor" aria-hidden="true"></canvas><div class="wrap"><h2>The floor is waiting</h2><a class="btn go" href="/play/">Start my set</a><p>Free, no account. Works in a browser with a camera. Stop if anything hurts.</p></div></section>
+</main>
+<footer><div class="wrap"><p>Made for the Sarvam AI Year-End Hackathon.</p><p><a href="https://github.com/debojyoti10CC/aankhon-dekha-haal">App code</a> <a href="https://github.com/debojyoti10CC/aankhon-dekha-haal-site">Page code</a></p>
+<p class="tiny">Demo footage: <a href="https://commons.wikimedia.org/wiki/File:Interval_Push-ups.webm">Interval Push-ups</a> by Taco Fleur, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, cropped, trimmed and pixelated. The clip on this page keeps that licence.</p></div></footer>
+<script type="module" src="js/site.js"></script>
+</body>
+</html>

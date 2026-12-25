@@ -1,0 +1,8 @@
+{
+  // This page only. /play/ on the same address is a separate Worker, deployed from the app's repository.
+  "name": "aankhon-dekha-haal",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "routes": [{ "pattern": "aankhon.djyo.tech", "custom_domain": true }],
+  "assets": { "directory": "./public" }
+}
