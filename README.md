@@ -13,4 +13,4 @@ npx wrangler deploy    # publish
 
 `/play/` on the same address is the app itself, deployed from the app's repository. The voices are loaded from there, so they are silent when you run this page on your own computer. `counter.js`, `match.js`, `rival.js`, `lines.js` and `pixel.js` are copied from the app; change them there first.
 
-Demo footage in `public/set.mp4` and `public/poster.jpg`: [Interval Push-ups](https://commons.wikimedia.org/wiki/File:Interval_Push-ups.webm) by Taco Fleur, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), cropped, trimmed and pixelated. Those two files stay under that licence. The code is MIT licensed.
+Demo footage in `public/set.mp4` and `public/poster.jpg`: [Interval Push-ups](https://commons.wikimedia.org/wiki/File:Interval_Push-ups.webm) by Taco Fleur, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), cropped and trimmed, with graphics added. Those two files stay under that licence. The code is MIT licensed.

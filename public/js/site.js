@@ -11,9 +11,12 @@ const play = (src) => { player.pause(); player.src = src; return player.play().c
 /* ---------- the playable scene: the crowd of pixels leaps on every push-up ---------- */
 let match, counter, bend = 170, held = false, played = false, last = 0, painted = 0, quietUntil = 0, used = {}, jumpAt = -1e9, jump = 0;
 const c = $('scene'), x = c.getContext('2d');
-function reset() { match = new Match(TARGET); counter = new RepCounter(); $('count').textContent = 0; }
-function fit() {
-  const s = Math.max(4, Math.floor(innerWidth < 860 ? Math.min(c.clientWidth / 84, c.clientHeight / 74) : Math.min(c.clientWidth / 170, c.clientHeight / 90))); c.width = Math.ceil(c.clientWidth / s); c.height = Math.ceil(c.clientHeight / s); painted = 0;
+function reset() { match = new Match(TARGET); counter = new RepCounter(); $('reps').textContent = 0; }
+let ground = 0; // the floor's height on the canvas
+function fit() { // the athlete is as big as the space under the buttons allows
+  const row = document.querySelector(innerWidth < 860 ? '#count' : '.try'), H = c.clientHeight, W = c.clientWidth, below = Math.max(84, H * 0.12), room = H - below - row.offsetTop - row.offsetHeight - 30;
+  const s = Math.max(2, Math.min(5, Math.floor(Math.min(room / 66, W / 160)))); c.width = Math.ceil(W / s); c.height = Math.ceil(H / s); painted = 0; ground = Math.round((H - below) / s);
+  c.parentNode.parentNode.style.setProperty('--half', `${74 * s}px`); c.parentNode.parentNode.style.setProperty('--floor', `${below}px`); c.parentNode.parentNode.style.setProperty('--tall', `${68 * s}px`);
   for (const e of document.querySelectorAll('.edge')) { const flip = 'flip' in e.dataset, k = innerWidth < 860 ? 6 : 8; e.width = Math.ceil(e.clientWidth / k); e.height = Math.ceil(e.clientHeight / k); dissolve(e.getContext('2d'), 0, 0, e.width, e.height, { to: INK, time: flip ? 1 : 9000, flip }); }
 }
 function say(event, t) {
@@ -28,12 +31,12 @@ function frame(t) {
     const e = counter.update({ elbow: bend, flat: true }, t); let ev = [];
     if (e?.type === 'ready' && match.started === null) ev = match.ready(t); else if (e?.type === 'rep') { ev = match.rep(t); jumpAt = t; jump = ev[0] === 'win' ? 1 : ev.length > 1 ? 0.8 : 0.55; } else if (e?.type === 'half') ev = match.half(); else ev = match.tick(t);
     if (ev.length) say(ev[0], t);
-    $('count').textContent = match.runs;
+    $('reps').textContent = match.runs;
     if (match.over) { played = false; held = false; $('push').textContent = 'Go again'; }
   } else if (!still) { bend = idleBend(t); const p = t % 2600; if (p > 1500 && t - jumpAt > 1600) { jumpAt = t; jump = 0.45; } }
   if (scrollY > innerHeight || t - painted < (played ? 30 : 60) || (still && !played && painted)) return; painted = t;
-  const wide = innerWidth >= 860, floor = Math.round(c.height * (wide ? 0.82 : 0.7)), energy = still ? 0 : jump * Math.max(0, 1 - (t - jumpAt) / 900);
-  scene(x, c.width, c.height, floor, still ? 1 : t, energy); athlete(x, Math.round(wide ? c.width * 0.8 - 29 : c.width / 2 - 29), floor, bend);
+  const floor = ground, energy = still ? 0 : jump * Math.max(0, 1 - (t - jumpAt) / 900);
+  scene(x, c.width, c.height, floor, still ? 1 : t, energy); athlete(x, Math.round(c.width / 2 - 70), floor, bend);
 }
 const button = $('push');
 function down() { if (match.over) { reset(); button.textContent = 'Hold to go down'; } if (!played) { played = true; bend = 172; } held = true; button.classList.add('on'); }
@@ -54,7 +57,7 @@ async function show(lang) {
     document.querySelector('video').pause(); $('excuse').textContent = d.said; $('said').textContent = d.verdict.text; $('excuse').lang = $('said').lang = lang; play(`data:audio/mpeg;base64,${d.verdict.audio}`);
   } catch { delete loaded[lang]; $('said').textContent = 'That voice did not load. Check your connection and tap it again.'; }
 }
-$('langs').innerHTML = Object.entries(VOICES).map(([l, v]) => `<button type="button" data-l="${l}" lang="${l}" aria-pressed="false">${v.name}</button>`).join('');
+$('langs').innerHTML = Object.entries(VOICES).map(([l, v]) => `<button type="button" data-l="${l}" aria-pressed="false">${v.english}</button>`).join('');
 $('langs').onclick = (e) => { const b = e.target.closest('button'); if (b) show(b.dataset.l); };
 $('excuse').textContent = 'I ate four plates of biryani at a wedding, so today I have to settle the score.';
 
