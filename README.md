@@ -2,7 +2,7 @@
 
 The page at **[aankhon.djyo.tech](https://aankhon.djyo.tech)** for [Aankhon Dekha Haal](https://github.com/debojyoti10CC/aankhon-dekha-haal), an app where two live commentators call your push-ups.
 
-Hold the yellow button and the athlete does push-ups. It runs the app's own counting and match rules, with the same recorded Sarvam voices. Further down you can hear one player's verdict in six languages.
+Hold the marigold button and the athlete does push-ups. It runs the app's own counting and match rules, with the same recorded Sarvam voices. Further down you can hear one player's verdict in six languages.
 
 Plain HTML, CSS and JavaScript, no build step.
 
