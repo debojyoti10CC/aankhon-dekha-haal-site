@@ -1,6 +1,6 @@
-# Aankhon Dekha Haal: the landing page
+# Haal: the landing page
 
-The page at **[aankhon.djyo.tech](https://aankhon.djyo.tech)** for [Aankhon Dekha Haal](https://github.com/debojyoti10CC/aankhon-dekha-haal), an app where two live commentators call your push-ups.
+The page at **[aankhon.djyo.tech](https://aankhon.djyo.tech)** for [Haal](https://github.com/debojyoti10CC/aankhon-dekha-haal), an app where two live commentators call your push-ups.
 
 Hold the marigold button and the athlete does push-ups on a rooftop while the neighbours cheer. It runs the app's own counting and match rules, with the same recorded Sarvam voices. Further down you can hear one player's verdict in six languages.
 

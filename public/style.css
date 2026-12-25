@@ -18,7 +18,7 @@ footer { padding: 0 0 48px; font-size: .97rem; color: #DDAFC0; } footer .wrap { 
 .brand, header .btn { white-space: nowrap; } .split > *, .verdict > * { min-width: 0; } .verdict { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 860px) {
   .split, .clip, dl { grid-template-columns: minmax(0, 1fr); } h1, h2 { font-size: 3rem; } .lede { font-size: 1.1rem; }
-  header { padding: 18px 20px; } header .brand { font-size: 1rem; gap: 8px; } header .brand svg { width: 26px; } header .btn { min-height: 44px; padding-inline: 12px; font-size: .92rem; }
+  header { padding: 18px 20px; } header .brand { font-size: 1.45rem; gap: 10px; } header .brand svg { width: 32px; } header .btn { min-height: 44px; padding-inline: 12px; font-size: .92rem; }
   .band { min-height: 480px; } .try { top: 52px; grid-template-columns: auto 1fr; gap: 10px; } .try .btn, .try button { padding-inline: 10px; } #push { grid-column: 1 / -1; } .try .btn { grid-column: 1 / -1; }
   #langs { grid-template-columns: repeat(3, minmax(0, 1fr)); } .who { padding: 24px 20px 0; } blockquote { margin: 6px 20px 20px; font-size: 1.3rem; } #said { padding: 22px 20px 30px; } .dark .split { padding: 60px 0; } .edge { height: 100px; }
 }
